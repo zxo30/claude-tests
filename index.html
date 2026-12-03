@@ -1,0 +1,388 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Stay Route — discover stays made simple." />
+  <title>Stay Route — Discover stays made simple</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500;1,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --ink: #f4f1ed;
+      --muted: #8d8b89;
+      --dim: #666361;
+      --bg: #151515;
+      --panel: #191919;
+      --panel-2: #222222;
+      --green: #19382b;
+      --wine: #411b28;
+      --line: rgba(255,255,255,.25);
+      --serif: "Cormorant Garamond", Georgia, serif;
+      --sans: Inter, Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--bg);
+      font-family: var(--sans);
+      font-size: 12px;
+      overflow-x: hidden;
+    }
+    button, a { color: inherit; font: inherit; }
+    button { border: 0; cursor: pointer; }
+    a { text-decoration: none; }
+
+    .shell { width: min(1180px, calc(100% - 112px)); margin: 0 auto; }
+    .serif { font-family: var(--serif); }
+    .eyebrow { color: #8e8b88; font-size: 9px; letter-spacing: .12em; text-transform: uppercase; }
+
+    /* Header */
+    .header {
+      position: absolute;
+      z-index: 5;
+      top: 0; left: 0; right: 0;
+      height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .brand {
+      font-family: var(--serif);
+      font-size: 18px;
+      letter-spacing: .04em;
+      white-space: nowrap;
+    }
+    .nav, .header-actions { display: flex; align-items: center; gap: 27px; }
+    .nav a, .header-actions a { font-size: 9px; color: #e3e0dc; transition: color .2s; }
+    .nav a:hover, .header-actions a:hover { color: #fff; }
+    .menu-button { display: none; background: none; color: white; font-size: 20px; }
+
+    /* Hero */
+    .hero {
+      min-height: 755px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      padding: 100px 0 72px;
+      isolation: isolate;
+    }
+    .hero::before {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      top: 36px; left: 27%;
+      width: 370px; height: 445px;
+      opacity: .13;
+      background: url("https://images.unsplash.com/photo-1511818966892-d7d671e672a2?auto=format&fit=crop&w=700&q=75") center/cover;
+      filter: grayscale(1) brightness(.34) contrast(1.4);
+      mask-image: linear-gradient(90deg, transparent 0%, #000 20%, #000 78%, transparent 100%);
+      transform: rotate(-9deg);
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      right: -130px; bottom: 0;
+      width: 450px; height: 420px;
+      opacity: .10;
+      background: url("https://images.unsplash.com/photo-1502602898657-3e91760cbb34?auto=format&fit=crop&w=800&q=75") center/cover;
+      filter: grayscale(1) brightness(.45);
+      mask-image: linear-gradient(90deg, transparent, #000 42%, transparent);
+    }
+    .hero-grid { display: grid; grid-template-columns: .92fr 1.08fr; align-items: center; gap: 55px; width: 100%; }
+    .hero-copy { padding-left: 2px; max-width: 400px; }
+    .hero-title {
+      margin: 0 0 21px;
+      font-size: clamp(54px, 6.5vw, 84px);
+      line-height: .83;
+      font-weight: 500;
+      letter-spacing: -.035em;
+      text-transform: uppercase;
+    }
+    .hero-title em { font-style: italic; font-weight: 500; }
+    .hero-description { width: 260px; color: var(--muted); line-height: 1.5; font-size: 10px; margin: 0 0 23px; }
+    .actions { display: flex; gap: 9px; }
+    .button {
+      min-width: 111px; height: 36px; padding: 0 15px;
+      display: inline-flex; justify-content: center; align-items: center;
+      font-size: 9px; background: #f5f4f2; color: #171717;
+      transition: transform .2s, background .2s;
+    }
+    .button:hover { transform: translateY(-2px); }
+    .button.secondary { background: #202020; color: white; }
+    .button.dark { background: #242424; color: white; }
+
+    /* Product mockup */
+    .product-stage { height: 445px; position: relative; display: flex; align-items: center; justify-content: center; }
+    .mockup { display: flex; gap: 12px; align-items: flex-start; transform: translateX(5px); }
+    .phone {
+      width: 185px; height: 367px; padding: 12px 10px 11px;
+      background: #111; border: 1px solid #292929;
+      box-shadow: 0 18px 45px rgba(0,0,0,.42);
+    }
+    .phone.small { width: 160px; height: 295px; margin-top: 42px; padding: 10px 9px; opacity: .98; }
+    .phone-top { display: flex; justify-content: space-between; align-items: center; font-size: 7px; margin-bottom: 12px; }
+    .phone-title { font-size: 20px; line-height: 1; margin-bottom: 10px; }
+    .phone.small .phone-title { font-size: 13px; margin-bottom: 8px; }
+    .tabs { display: flex; gap: 8px; color: #777; font-size: 6px; border-bottom: 1px solid #292929; padding-bottom: 7px; }
+    .tabs .active { color: white; }
+    .search-field { height: 28px; border: 1px solid #393939; background: #1c1c1c; margin-top: 8px; display: flex; justify-content: space-between; align-items: center; padding: 0 8px; color: #777; font-size: 7px; }
+    .date-row { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; margin-top: 6px; }
+    .date-box { height: 25px; background: #1c1c1c; border: 1px solid #333; padding: 7px 6px; font-size: 6px; color: #9d9a97; }
+    .date-box:last-child { text-align: right; }
+    .search-button { height: 24px; background: #f6f5f3; color: #222; width: 100%; font-size: 7px; margin-top: 7px; }
+    .mockup-subtitle { font-size: 8px; margin: 11px 0 7px; }
+    .deal-row { display: flex; gap: 6px; overflow: hidden; }
+    .deal { width: 73px; flex: none; }
+    .deal-image { height: 60px; position: relative; background-size: cover; background-position: center; }
+    .deal-name { font-size: 6px; color: #dad7d2; line-height: 1.2; margin-top: 4px; }
+    .deal-location { color: #777; font-size: 6px; }
+    .circle-arrow { position: absolute; width: 18px; height: 18px; border-radius: 50%; right: 4px; bottom: 3px; display: grid; place-items: center; background: rgba(0,0,0,.66); color: white; }
+    .stay-card { background: #272727; padding: 7px; margin-bottom: 7px; }
+    .stay-photo { height: 108px; position: relative; background-size: cover; background-position: center; }
+    .phone.small .stay-photo { height: 83px; }
+    .photo-tag { position: absolute; top: 5px; left: 5px; padding: 3px 5px; background: rgba(0,0,0,.7); color: white; font-size: 6px; }
+    .heart { position: absolute; right: 6px; top: 5px; font-size: 12px; }
+    .stay-location { color: #8c8984; font-size: 6px; margin-top: 5px; }
+    .stay-name { font-size: 10px; margin-top: 2px; }
+    .stay-rating { display: flex; justify-content: space-between; align-items: center; margin-top: 4px; font-size: 7px; color: #d6cbae; }
+    .stay-price { text-align: right; font-size: 9px; margin-top: -11px; }
+    .stay-price small { display: block; font-size: 6px; color: #777; }
+    .filter-bar { height: 24px; background: #292929; display: flex; justify-content: space-between; align-items: center; padding: 0 8px; margin-bottom: 8px; font-size: 7px; }
+    .phone.small .phone-top { margin-bottom: 9px; }
+
+    .photo-a { background-image: url("https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=500&q=80"); }
+    .photo-b { background-image: url("https://images.unsplash.com/photo-1564501049412-61c2a3083791?auto=format&fit=crop&w=500&q=80"); }
+    .photo-c { background-image: url("https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=500&q=80"); }
+    .photo-d { background-image: url("https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=500&q=80"); }
+
+    /* How it works */
+    .how { padding: 86px 0 116px; }
+    .section-heading { text-align: center; }
+    .section-heading h2 { margin: 0; font-size: clamp(48px, 5.2vw, 70px); font-weight: 500; line-height: .8; text-transform: uppercase; letter-spacing: -.03em; }
+    .section-heading p { max-width: 315px; margin: 17px auto 0; color: var(--muted); font-size: 9px; line-height: 1.5; }
+    .feature-viewport { width: 100vw; margin-left: calc((100vw - min(1180px, calc(100% - 112px))) / -2); overflow: hidden; margin-top: 49px; }
+    .feature-track { display: flex; gap: 20px; width: max-content; transform: translateX(calc((100vw - min(1180px, calc(100% - 112px))) / 2)); transition: transform .45s ease; }
+    .feature {
+      width: min(680px, calc(100vw - 112px)); height: 275px; padding: 36px 40px;
+      display: grid; grid-template-columns: 1fr 1.2fr; align-items: center; gap: 30px;
+      background: #111;
+    }
+    .feature.green { background: var(--green); }
+    .feature.wine { background: var(--wine); }
+    .feature-copy h3 { margin: 0 0 12px; font-family: var(--serif); font-weight: 500; font-size: 32px; line-height: .88; text-transform: uppercase; }
+    .feature-copy p { max-width: 190px; color: #92908c; line-height: 1.45; font-size: 8px; margin: 0 0 23px; }
+    .feature-image-grid { height: 205px; display: flex; align-items: center; gap: 10px; overflow: hidden; }
+    .feature-image { width: 124px; height: 170px; flex: none; object-fit: cover; }
+    .feature-image.tall { height: 204px; }
+    .feature-image.offset { width: 116px; height: 151px; }
+    .feature .circle-arrow { position: relative; width: 24px; height: 24px; bottom: auto; right: auto; flex: none; }
+    .feature-nav { display: flex; justify-content: center; gap: 8px; margin-top: 18px; }
+    .feature-nav button { width: 6px; height: 6px; padding: 0; border-radius: 50%; background: #464646; }
+    .feature-nav button.active { background: white; }
+
+    /* Book */
+    .book-section { padding-bottom: 145px; }
+    .book-banner { min-height: 376px; width: 100%; background: var(--wine); display: grid; grid-template-columns: 1fr 1fr; align-items: center; padding: 39px 110px; }
+    .booking-card { width: 218px; background: #222; box-shadow: 0 19px 30px rgba(0,0,0,.27); justify-self: center; transform: translateX(-20px); }
+    .booking-image { height: 190px; background: url("https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?auto=format&fit=crop&w=700&q=80") center/cover; position: relative; }
+    .booking-image .heart { top: auto; bottom: 9px; }
+    .image-count { position: absolute; right: 7px; bottom: 8px; color: white; font-size: 8px; }
+    .booking-info { padding: 9px 10px 12px; }
+    .booking-info .name { font-size: 15px; font-family: var(--serif); }
+    .booking-info .rating { float: right; color: #e8d78b; font-size: 9px; margin-top: 4px; }
+    .booking-info .reviews { color: #85827e; font-size: 7px; margin-top: 1px; }
+    .booking-meta { border-top: 1px solid #383838; margin-top: 8px; padding-top: 8px; color: #999; font-size: 8px; line-height: 1.75; }
+    .booking-meta strong { float: right; color: white; font-size: 10px; font-weight: 400; }
+    .booking-points { border-top: 1px solid #383838; margin-top: 9px; padding-top: 8px; font-size: 8px; }
+    .booking-points span { float: right; }
+    .book-copy { justify-self: start; }
+    .book-copy h2 { font-size: clamp(51px, 5vw, 70px); margin: 0 0 20px; line-height: .78; font-weight: 500; text-transform: uppercase; }
+    .book-copy .stats { display: flex; gap: 25px; margin-bottom: 24px; }
+    .stat { border-left: 1px solid #8f6872; padding-left: 12px; min-width: 78px; }
+    .stat strong { display: block; font-family: var(--serif); font-size: 14px; font-weight: 500; }
+    .stat span { display: block; color: #c6aeb3; font-size: 7px; margin-top: 4px; }
+
+    /* Footer */
+    footer { position: relative; padding-bottom: 21px; min-height: 345px; overflow: hidden; }
+    .contact-heading { display: flex; align-items: center; gap: 50px; justify-content: center; margin-bottom: 48px; }
+    .contact-heading::before, .contact-heading::after { content: ""; height: 1px; background: var(--line); flex: 1; }
+    .contact-heading h2 { margin: 0; text-align: center; font-family: var(--serif); font-weight: 500; font-size: 58px; line-height: .78; text-transform: uppercase; }
+    .footer-links { display: grid; grid-template-columns: repeat(4, 1fr); max-width: 850px; margin: 0 auto; gap: 35px; }
+    .footer-column h3 { font-size: 13px; font-weight: 400; margin: 0 0 15px; }
+    .footer-column a { display: block; color: #a7a4a0; font-size: 8px; margin: 0 0 10px; }
+    .footer-column a:hover { color: white; }
+    .footer-bottom { position: absolute; left: 0; right: 0; bottom: -1px; padding-top: 67px; text-align: center; min-height: 99px; background: linear-gradient(transparent, #121212 42%); }
+    .footer-bottom::before { content: ""; position: absolute; z-index: -1; left: 0; right: 0; top: -12px; height: 110px; opacity: .20; background: url("https://images.unsplash.com/photo-1470214304380-aadaedcfff1b?auto=format&fit=crop&w=1600&q=60") center 45%/cover; filter: grayscale(1) brightness(.2); mask-image: linear-gradient(transparent, #000); }
+    .footer-logo { font-family: var(--serif); font-size: 18px; letter-spacing: .04em; }
+    .copyright { color: #85817e; font-size: 8px; margin-top: 8px; }
+
+    @media (max-width: 800px) {
+      .shell { width: min(100% - 40px, 580px); }
+      .header { height: 60px; }
+      .nav, .header-actions { display: none; }
+      .menu-button { display: block; }
+      .hero { min-height: auto; padding-top: 128px; padding-bottom: 75px; }
+      .hero-grid { grid-template-columns: 1fr; gap: 46px; }
+      .hero-copy { max-width: 430px; }
+      .hero-title { font-size: clamp(55px, 15vw, 78px); }
+      .product-stage { height: 370px; transform: scale(.88); transform-origin: left center; width: 114%; }
+      .hero::before { left: 10%; }
+      .feature-viewport { margin-left: -20px; }
+      .feature-track { transform: translateX(20px); }
+      .feature { width: calc(100vw - 40px); height: auto; min-height: 425px; padding: 35px 27px; grid-template-columns: 1fr; gap: 8px; }
+      .feature-copy p { max-width: 250px; }
+      .feature-image-grid { height: 200px; }
+      .book-banner { padding: 40px 20px; grid-template-columns: 1fr; gap: 32px; }
+      .booking-card { transform: none; order: 2; }
+      .book-copy { order: 1; justify-self: center; width: 218px; }
+      .book-copy h2 { font-size: 61px; }
+      .book-section { padding-bottom: 105px; }
+      .contact-heading { gap: 17px; }
+      .contact-heading h2 { font-size: 43px; }
+      .footer-links { grid-template-columns: repeat(2, 1fr); gap: 29px 15px; max-width: 300px; }
+      footer { min-height: 470px; }
+    }
+    @media (max-width: 430px) {
+      .product-stage { transform: scale(.76); width: 132%; }
+      .section-heading h2 { font-size: 49px; }
+      .feature-copy h3 { font-size: 34px; }
+      .book-copy h2 { font-size: 56px; }
+      .contact-heading h2 { font-size: 37px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="header shell">
+    <a class="brand" href="#top">STAY ROUTE</a>
+    <nav class="nav" aria-label="Primary navigation">
+      <a href="#about">About</a>
+      <a href="#how-it-works">Home</a>
+      <a href="#stays">Stays</a>
+      <a href="#features">Features</a>
+      <a href="#destinations">Destinations</a>
+    </nav>
+    <div class="header-actions">
+      <a href="#contact">Contact</a>
+      <a href="#login">Log in</a>
+    </div>
+    <button class="menu-button" aria-label="Open menu">☰</button>
+  </header>
+
+  <main id="top">
+    <section class="hero shell" id="about">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <h1 class="hero-title serif">Discover<br />stays <em>made</em><br />simple</h1>
+          <p class="hero-description">Find the perfect hotel in minutes, compare prices instantly, and book your stay with total confidence and clear, transparent booking details.</p>
+          <div class="actions">
+            <a class="button" href="#book">Download App</a>
+            <a class="button secondary" href="#stays">Explore Hotels</a>
+          </div>
+        </div>
+
+        <div class="product-stage" id="stays" aria-label="Stay Route product preview">
+          <div class="mockup">
+            <div class="phone">
+              <div class="phone-top"><span>‹</span><span>● 20</span></div>
+              <div class="phone-title serif">Stays</div>
+              <div class="tabs"><span class="active">Discover</span><span>Favorites</span><span>Bookings</span></div>
+              <div class="search-field"><span>e.g. “Paris” or “Four S...”</span><span>⌕</span></div>
+              <div class="date-row"><div class="date-box">Jan 5 - Jan 10</div><div class="date-box">2&nbsp;&nbsp;♙</div></div>
+              <button class="search-button">Search</button>
+              <div class="mockup-subtitle">Top deals</div>
+              <div class="deal-row">
+                <div class="deal"><div class="deal-image photo-a"><span class="circle-arrow">→</span></div><div class="deal-name">Four Seasons</div><div class="deal-location">Paris</div></div>
+                <div class="deal"><div class="deal-image photo-b"><span class="circle-arrow">→</span></div><div class="deal-name">Royal hotel</div><div class="deal-location">Paris</div></div>
+              </div>
+              <div class="deal-row" style="margin-top:8px">
+                <div class="deal"><div class="deal-image photo-c"></div></div><div class="deal"><div class="deal-image photo-d"></div></div>
+              </div>
+            </div>
+            <div class="phone small">
+              <div class="phone-top"><span>‹</span><span>Stays for you&nbsp;&nbsp;&nbsp; ☷</span></div>
+              <div class="filter-bar"><span>Paris</span><span>⌄</span></div>
+              <div class="stay-card">
+                <div class="stay-photo photo-a"><span class="photo-tag">◷ 10:50</span><span class="heart">♡</span></div>
+                <div class="stay-location">Paris · 500 m from centre</div><div class="stay-name serif">Ritz</div>
+                <div class="stay-rating"><span>9.8 (1.2k reviews)</span><span>★★★★★</span></div><div class="stay-price">$8 400<small>◉ 1680</small></div>
+              </div>
+              <div class="stay-card">
+                <div class="stay-photo photo-b"><span class="photo-tag">◷ 10:50</span><span class="heart">♡</span></div>
+                <div class="stay-location">Paris · 100 m from centre</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="how" id="how-it-works">
+      <div class="shell">
+        <div class="section-heading">
+          <h2 class="serif">How it works</h2>
+          <p>Discover unique stays, search by destination and dates, then book instantly with secure payments and flexible cancellation options.</p>
+        </div>
+      </div>
+      <div class="feature-viewport" id="features">
+        <div class="feature-track">
+          <article class="feature green">
+            <div class="feature-copy"><h3>Discover<br />unique stays</h3><p>Explore handpicked hotels worldwide with detailed photos, amenities, and real guest reviews you can trust, helping you confidently choose the perfect stay.</p><a class="button dark" href="#stays">Browse Hotels</a></div>
+            <div class="feature-image-grid"><img class="feature-image" src="https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=400&q=80" alt="Hotel interior" /><img class="feature-image tall" src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=400&q=80" alt="Hotel room" /><img class="feature-image offset" src="https://images.unsplash.com/photo-1564501049412-61c2a3083791?auto=format&fit=crop&w=400&q=80" alt="Hotel lounge" /><span class="circle-arrow">→</span></div>
+          </article>
+          <article class="feature wine">
+            <div class="feature-copy"><h3>Book<br />anywhere</h3><p>Compare prices, choose your perfect room, and confirm your stay in seconds with no hidden fees.</p><a class="button dark" href="#book">Start Searching</a></div>
+            <div class="feature-image-grid"><img class="feature-image" src="https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?auto=format&fit=crop&w=400&q=80" alt="Hotel room" /><img class="feature-image tall" src="https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=400&q=80" alt="Hotel exterior" /><span class="circle-arrow">→</span></div>
+          </article>
+        </div>
+      </div>
+      <div class="feature-nav" aria-label="Feature slides"><button class="active" aria-label="Slide 1"></button><button aria-label="Slide 2"></button></div>
+    </section>
+
+    <section class="book-section shell" id="book">
+      <div class="book-banner">
+        <div class="booking-card">
+          <div class="booking-image"><span class="heart">♡</span><span class="image-count">▧ 1/58</span></div>
+          <div class="booking-info"><span class="name">Ritz</span><span class="rating">★★★★★</span><div class="reviews">9.8 (1.2k reviews)</div><div class="booking-meta"><span>Dates</span><strong>Jan 21 - Jan 28, 2026</strong><br /><span>Booking for</span><strong>2 guests</strong><br /><span>Price</span><strong>$8 400</strong></div><div class="booking-points">Points you earn <span>◉ 1 680</span></div></div>
+        </div>
+        <div class="book-copy"><h2 class="serif">Book<br />anywhere</h2><div class="stats"><div class="stat"><strong>Instant</strong><span>Book in seconds</span></div><div class="stat"><strong>Manage</strong><span>Trips in one place</span></div><div class="stat"><strong>Exclusive</strong><span>Apply only deals</span></div></div><a class="button" href="#top">Download App</a></div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="contact">
+    <div class="shell">
+      <div class="contact-heading"><h2>Get in<br />touch</h2></div>
+      <div class="footer-links">
+        <div class="footer-column"><h3>Explore</h3><a href="#stays">Hotels</a><a href="#destinations">Destinations</a><a href="#stays">Deals</a><a href="#stays">Reviews</a><a href="#stays">Travel Guides</a></div>
+        <div class="footer-column"><h3>Company</h3><a href="#about">About</a><a href="#contact">Careers</a><a href="#contact">Press</a></div>
+        <div class="footer-column"><h3>Support</h3><a href="#contact">Help Center</a><a href="#contact">FAQs</a><a href="#contact">Cancellation Policy</a><a href="#contact">Customer Support</a><a href="#contact">Payment Options</a></div>
+        <div class="footer-column"><h3>Social Media</h3><a href="#contact">Instagram</a><a href="#contact">Facebook</a><a href="#contact">X</a><a href="#contact">TikTok</a></div>
+      </div>
+    </div>
+    <div class="footer-bottom"><div class="footer-logo">STAY ROUTE</div><div class="copyright">© All rights reserved</div></div>
+  </footer>
+
+  <script>
+    const track = document.querySelector('.feature-track');
+    const dots = [...document.querySelectorAll('.feature-nav button')];
+    let currentSlide = 0;
+    dots.forEach((dot, index) => dot.addEventListener('click', () => {
+      currentSlide = index;
+      const cardWidth = document.querySelector('.feature').getBoundingClientRect().width + 20;
+      track.style.transform = `translateX(calc((100vw - min(1180px, calc(100% - 112px))) / 2 - ${cardWidth * index}px))`;
+      dots.forEach(item => item.classList.toggle('active', item === dot));
+    }));
+
+    document.querySelectorAll('a[href^="#"]').forEach(link => link.addEventListener('click', event => {
+      const target = document.querySelector(link.getAttribute('href'));
+      if (target) { event.preventDefault(); target.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+    }));
+  </script>
+</body>
+</html>
